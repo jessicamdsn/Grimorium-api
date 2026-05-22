@@ -2,8 +2,6 @@ package com.Grimorium.grimorium_api.controller;
 
 import java.util.List;
 
-import javax.annotation.processing.Messager;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -16,7 +14,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.Grimorium.grimorium_api.entity.Users;
-import com.Grimorium.grimorium_api.response.MessageResponse;
+import com.Grimorium.grimorium_api.models.request.CreateUserDto;
+import com.Grimorium.grimorium_api.models.response.CreateUserResponseDto;
+import com.Grimorium.grimorium_api.models.response.MessageResponse;
 import com.Grimorium.grimorium_api.service.UsersService;
 
 
@@ -28,9 +28,10 @@ public class UsersController{
     private UsersService usersService;
 
     @PostMapping("/create")
-    public ResponseEntity<Object> createUser(@RequestBody Users newUser ){
+    public ResponseEntity<Object> createUser(@RequestBody CreateUserDto newUser ){
         Users user = usersService.creteNewUser(newUser);
-        return ResponseEntity.ok().body(user);
+        CreateUserResponseDto userResponse = new CreateUserResponseDto(user);
+        return ResponseEntity.ok().body(userResponse);
     }
 
     @GetMapping("/all")

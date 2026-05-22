@@ -3,11 +3,14 @@ package com.Grimorium.grimorium_api.service;
 import java.util.List;
 import java.util.Optional;
 
-import org.apache.catalina.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.Grimorium.grimorium_api.entity.Department;
 import com.Grimorium.grimorium_api.entity.Users;
+import com.Grimorium.grimorium_api.models.request.CreateUserDto;
+import com.Grimorium.grimorium_api.models.response.CreateUserResponseDto;
+import com.Grimorium.grimorium_api.repository.DepartmentRepository;
 import com.Grimorium.grimorium_api.repository.UsersRepository;
 
 @Service
@@ -16,11 +19,18 @@ public class UsersService {
     @Autowired
     private UsersRepository usersRepository;
 
-    public Users creteNewUser(Users newUsers) {
+    @Autowired
+    private DepartmentRepository departmentRepository;
+
+    public Users creteNewUser(CreateUserDto newUsers) {
         Users user = new Users();
         user.setName(newUsers.getName());
         user.setEmail(newUsers.getEmail());
         user.setPassword(newUsers.getPassword());
+        Department department = departmentRepository.findById(newUsers.getDepartmentId())
+                .orElseThrow();
+        user.setDepartment(department);
+
         return usersRepository.save(user);
     }
 

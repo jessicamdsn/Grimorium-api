@@ -1,4 +1,4 @@
-package com.Grimorium.grimorium_api.response;
+package com.Grimorium.grimorium_api.models.response;
 
 // @Data
 // @AllArgsConstructor
